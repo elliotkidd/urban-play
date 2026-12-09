@@ -57,6 +57,16 @@ export const settings = defineType({
       validation: (rule) => rule.required(),
     }),
     defineField({
+      name: "homePage",
+      type: "reference",
+      title: "Home Page",
+      description:
+        "The page shown as the homepage. To launch a new homepage, build it as a page and publish it, then pick it here and publish Settings. Its own URL then redirects to the homepage.",
+      to: [{ type: "page" }],
+      options: { disableNew: true },
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
       name: "siteTitle",
       type: "string",
       title: "Site Title",

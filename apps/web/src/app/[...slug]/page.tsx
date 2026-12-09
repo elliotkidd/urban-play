@@ -1,4 +1,4 @@
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 
 import { PageBuilder } from "@/components/pagebuilder";
 import { client } from "@/lib/sanity/client";
@@ -54,6 +54,11 @@ export default async function SlugPage({
 
   if (!pageData) {
     return notFound();
+  }
+
+  // This page is shown as the homepage, so keep a single URL for it
+  if (pageData.isHomePage) {
+    redirect("/");
   }
 
   const { title, pageBuilder, _id, _type } = pageData ?? {};

@@ -65,7 +65,6 @@ export const getDocTypePrefix = (type: string) => {
 };
 
 const slugMapper = {
-  homePage: "/",
   blogIndex: "/blog",
 } as Record<string, string>;
 

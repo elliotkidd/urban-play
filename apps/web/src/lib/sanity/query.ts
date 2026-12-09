@@ -1,5 +1,7 @@
 import { defineQuery } from "next-sanity";
 
+import { PICKED_HOME_PAGE_ID } from "./queries/documents";
+
 // Base fragments for reusable query parts
 const imageFragment = /* groq */ `
   image{
@@ -157,17 +159,6 @@ const pageBuilderFragment = /* groq */ `
   }
 `;
 
-export const queryHomePageData =
-  defineQuery(/* groq */ `*[_type == "homePage" && _id == "homePage"][0]{
-    ...,
-    _id,
-    _type,
-    "slug": slug.current,
-    title,
-    description,
-    ${pageBuilderFragment}
-  }`);
-
 export const querySlugPageData = defineQuery(/* groq */ `
   *[_type == "page" && slug.current == $slug][0]{
     ...,
@@ -176,8 +167,9 @@ export const querySlugPageData = defineQuery(/* groq */ `
   }
   `);
 
+// Leaves out the page picked as the homepage, which redirects to /
 export const querySlugPagePaths = defineQuery(/* groq */ `
-  *[_type == "page" && defined(slug.current)].slug.current
+  *[_type == "page" && defined(slug.current) && _id != ${PICKED_HOME_PAGE_ID}].slug.current
 `);
 
 export const queryBlogIndexPageData = defineQuery(/* groq */ `
@@ -234,12 +226,6 @@ const ogFieldsFragment = /* groq */ `
   "logo": *[_type == "settings"][0].logo.asset->url + "?w=80&h=40&dpr=3&fit=max&q=100",
   "date": coalesce(date, _createdAt)
 `;
-
-export const queryHomePageOGData = defineQuery(/* groq */ `
-  *[_type == "homePage" && _id == $id][0]{
-    ${ogFieldsFragment}
-  }
-  `);
 
 export const querySlugPageOGData = defineQuery(/* groq */ `
   *[_type == "page" && _id == $id][0]{
@@ -323,8 +309,8 @@ export const queryNavbarData = defineQuery(/* groq */ `
 `);
 
 export const querySitemapData = defineQuery(/* groq */ `{
-  "homePageLastModified": *[_type == "homePage"][0]._updatedAt,
-  "slugPages": *[_type in ["page", "blogIndex", "projectIndex"] && defined(slug.current) && seoNoIndex != true]{
+  "homePageLastModified": *[_type == "page" && _id == ${PICKED_HOME_PAGE_ID}][0]._updatedAt,
+  "slugPages": *[_type in ["page", "blogIndex", "projectIndex"] && defined(slug.current) && seoNoIndex != true && _id != ${PICKED_HOME_PAGE_ID}]{
     "slug": slug.current,
     "lastModified": _updatedAt
   },
