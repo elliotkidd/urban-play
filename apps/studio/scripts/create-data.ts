@@ -94,21 +94,24 @@ async function createData() {
   console.log(`✅ Created ${faqs.length} FAQs`);
   console.log("\n");
 
-  console.log("⚙️ Generating global settings...");
-  const settings = generateGlobalSettingsData(logo?.id);
-
-  transaction.createIfNotExists(settings);
-  console.log("✅ Created global settings");
-  console.log("\n");
-
   console.log("🏠 Generating home page...");
   const homePage = getMockHomePageData({
     imagesStore,
     faqs,
   });
 
-  transaction.createIfNotExists(homePage);
+  transaction.create(homePage);
   console.log("✅ Created home page");
+  console.log("\n");
+
+  console.log("⚙️ Generating global settings...");
+  const settings = {
+    ...generateGlobalSettingsData(logo?.id),
+    homePage: { _type: "reference", _ref: homePage._id },
+  };
+
+  transaction.createIfNotExists(settings);
+  console.log("✅ Created global settings");
   console.log("\n");
 
   console.log("📄 Generating slug pages...");

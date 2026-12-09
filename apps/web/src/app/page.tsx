@@ -14,7 +14,8 @@ export async function generateMetadata() {
   if (!homePageData.data) {
     return getMetaData({});
   }
-  return getMetaData(homePageData.data);
+  // Pages can be hidden from search engines, but the homepage never should be
+  return getMetaData({ ...homePageData.data, seoNoIndex: false });
 }
 
 export default async function Page() {

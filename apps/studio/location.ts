@@ -25,22 +25,6 @@ export const locations = {
       };
     },
   }),
-  home: defineLocations({
-    select: {
-      title: "title",
-      slug: "slug.current",
-    },
-    resolve: () => {
-      return {
-        locations: [
-          {
-            title: "Home",
-            href: "/",
-          },
-        ],
-      };
-    },
-  }),
   page: defineLocations({
     select: {
       title: "title",

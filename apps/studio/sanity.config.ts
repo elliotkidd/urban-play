@@ -2,7 +2,7 @@ import { colorPicker } from "@frontvibe/sanity-color-picker";
 import { imageHotspotArrayPlugin } from "sanity-plugin-hotspot-array";
 import { assist } from "@sanity/assist";
 import { defineConfig } from "sanity";
-import { presentationTool } from "sanity/presentation";
+import { defineDocuments, presentationTool } from "sanity/presentation";
 import { structureTool } from "sanity/structure";
 import {
   unsplashAssetSource,
@@ -11,10 +11,11 @@ import {
 import { iconPicker } from "sanity-plugin-icon-picker";
 import { media, mediaAssetSource } from "sanity-plugin-media";
 
+import { HomePageBadge } from "./components/home-page-badge";
 import { Logo } from "./components/logo";
 import { locations } from "./location";
 import { presentationUrl } from "./plugins/presentation-url";
-import { schemaTypes } from "./schemaTypes";
+import { schemaTypes, singletonType } from "./schemaTypes";
 import { structure } from "./structure";
 import { createPageTemplate } from "./utils/helper";
 import { groqdPlaygroundTool } from "groqd-playground";
@@ -36,6 +37,13 @@ export default defineConfig({
     }),
     presentationTool({
       resolve: {
+        mainDocuments: defineDocuments([
+          {
+            // The page picked in Global Settings
+            route: "/",
+            filter: `_id == *[_id == "settings"][0].homePage._ref`,
+          },
+        ]),
         locations,
       },
       previewUrl: {
@@ -72,6 +80,14 @@ export default defineConfig({
       if (type === "global") return [];
       return prev;
     },
+    // A copy of a singleton isn't shown anywhere, and the site might pick it up
+    // by mistake
+    actions: (prev, { schemaType }) =>
+      (singletonType as string[]).includes(schemaType)
+        ? prev.filter(({ action }) => action !== "duplicate")
+        : prev,
+    badges: (prev, { schemaType }) =>
+      schemaType === "page" ? [...prev, HomePageBadge] : prev,
   },
   schema: {
     types: schemaTypes,

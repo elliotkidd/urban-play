@@ -15,12 +15,18 @@ import {
   NAVBAR_COLUMNS_SELECTION,
 } from "./link";
 
+// The page picked in Global Settings
+export const PICKED_HOME_PAGE_ID = `*[_id == "settings"][0].homePage._ref`;
+
+// The homepage is the page picked in Global Settings. Slug is left out so the
+// canonical URL stays the homepage rather than the page's own URL.
 export const homePageQuery = q("*")
-  .filterByType("homePage")
+  .filterByType("page")
+  .filter(`_id == ${PICKED_HOME_PAGE_ID}`)
   .slice(0)
   .grab({
     _id: q.string(),
-    _type: q.literal("homePage"),
+    _type: q.literal("page"),
     title: q.string(),
     pageBuilder: SECTIONS_FRAGMENT,
     ...SEO_FRAGMENT,
@@ -35,6 +41,7 @@ export const pageQuery = q("*")
     _id: q.string(),
     title: q.string(),
     slug: q.slug("slug"),
+    isHomePage: [`_id == ${PICKED_HOME_PAGE_ID}`, q.boolean()],
     pageBuilder: SECTIONS_FRAGMENT,
     ...SEO_FRAGMENT,
   });

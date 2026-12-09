@@ -242,15 +242,6 @@ function generateFAQBlock(faqs: FAQs) {
   };
 }
 
-export async function checkIfDataExists(
-  client: SanityClient,
-): Promise<boolean> {
-  const { homePage } = await client.fetch(`{
-    "homePage": defined(*[_type == 'homePage' && _id == 'homePage'][0]._id),
-  }`);
-  return Boolean(homePage);
-}
-
 interface HomePageGenerationOptions {
   imagesStore: ImageStore;
   faqs: FAQs;
@@ -270,14 +261,14 @@ export function getMockHomePageData({
     generateFAQBlock(faqs),
   ];
 
+  // A normal page, shown as the homepage once it's picked in Global Settings
   return {
-    _id: "homePage",
-    _type: "homePage" as const,
+    _id: faker.string.uuid(),
+    _type: "page" as const,
     title: "Home Page",
-    description: faker.lorem.paragraph(),
     slug: {
       type: "slug" as const,
-      current: "/",
+      current: "/home",
     },
     ...(seoImage
       ? {

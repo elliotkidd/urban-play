@@ -71,31 +71,38 @@ type CreateIndexList = {
   context: StructureResolverContext;
 };
 
-const createIndexList = ({ S, index, list }: CreateIndexList) => {
-  const indexTitle = index.title ?? getTitleCase(index.type);
-  const listTitle = list.title ?? getTitleCase(list.type);
-  return S.listItem()
-    .title(listTitle)
-    .icon(index.icon ?? File)
+// "Home Page" opens the page picked in Global Settings, or Global Settings
+// itself if none is picked yet
+const createPagesList = ({
+  S,
+  context,
+}: {
+  S: StructureBuilder;
+  context: StructureResolverContext;
+}) =>
+  S.listItem()
+    .title("Pages")
+    .icon(BookA)
     .child(
       S.list()
-        .title(indexTitle)
+        .title("Pages")
         .items([
           S.listItem()
-            .title(indexTitle)
-            .icon(index.icon ?? File)
-            .child(
-              S.document()
-                .views([S.view.form()])
-                .schemaType(index.type)
-                .documentId(index.type),
-            ),
-          S.documentTypeListItem(list.type)
-            .title(`${listTitle}`)
-            .icon(list.icon ?? File),
+            .id("homePage")
+            .title("Home Page")
+            .icon(BookA)
+            .child(async () => {
+              const homePageId = await context
+                .getClient({ apiVersion: "2025-02-19" })
+                .fetch<string | null>(`*[_id == "settings"][0].homePage._ref`);
+
+              return homePageId
+                ? S.document().schemaType("page").documentId(homePageId)
+                : S.document().schemaType("settings").documentId("settings");
+            }),
+          S.documentTypeListItem("page").title("Pages").icon(File),
         ]),
     );
-};
 
 const createIndexListWithOrderableItems = ({
   S,
@@ -139,12 +146,7 @@ export const structure = (
   return S.list()
     .title("Content")
     .items([
-      createIndexList({
-        S,
-        index: { type: "homePage", icon: BookA },
-        list: { type: "page", title: "Pages" },
-        context,
-      }),
+      createPagesList({ S, context }),
       S.divider(),
       createIndexListWithOrderableItems({
         S,

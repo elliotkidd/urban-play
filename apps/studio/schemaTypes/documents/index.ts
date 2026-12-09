@@ -7,7 +7,6 @@ import { colorScheme } from "./colorScheme";
 import { form } from "./form";
 import { faq } from "./faq";
 import { footer } from "./footer";
-import { homePage } from "./home-page";
 import { navbar } from "./navbar";
 import { page } from "./page";
 import { project } from "./project";
@@ -16,14 +15,7 @@ import { settings } from "./settings";
 import { solution } from "./solution";
 import { testimony } from "./testimony";
 
-export const singletons = [
-  homePage,
-  blogIndex,
-  settings,
-  footer,
-  navbar,
-  projectIndex,
-];
+export const singletons = [blogIndex, settings, footer, navbar, projectIndex];
 export const documents = [
   blog,
   page,
