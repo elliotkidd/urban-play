@@ -10,6 +10,8 @@ import { VimeoVideo } from "../VimeoVideo";
 import { LazyVideo } from "../LazyVideo";
 import { extractVimeoId } from "@/utils/utils";
 import { SanityButtons } from "../sanity-buttons";
+import { Heading } from "@/components/heading";
+import { getHeadingLevel } from "@/lib/heading-level";
 
 export default function VideoSection({
   video,
@@ -32,7 +34,7 @@ export default function VideoSection({
 
   if (!image && (!video || !videoURL) && !vimeo) return null;
 
-  const { title, buttons } = sectionHeader;
+  const { title, headingLevel, buttons } = sectionHeader;
 
   return (
     <div
@@ -49,7 +51,8 @@ export default function VideoSection({
         )}
       >
         {title && (
-          <h2
+          <Heading
+            level={getHeadingLevel(headingLevel)}
             className="text-balance mb-0"
             dangerouslySetInnerHTML={{ __html: title }}
           />

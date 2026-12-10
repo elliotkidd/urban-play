@@ -5,10 +5,13 @@ import SanityImage from "../sanity-image";
 import { VimeoVideo } from "../VimeoVideo";
 import { LazyVideo } from "../LazyVideo";
 import { extractVimeoId } from "@/utils/utils";
+import { Heading } from "@/components/heading";
+import { getHeadingLevel } from "@/lib/heading-level";
 
 export function CTABlock({
   richText,
   title,
+  headingLevel,
   buttons,
   image,
   video,
@@ -40,7 +43,9 @@ export function CTABlock({
       )}
       <div className="absolute inset-0 bg-black/20" />
       <div className="wrapper pointer-events-none absolute grid lg:grid-cols-2 gap-fluid-sm prose py-fluid-sm">
-        <h2 className="max-w-p mb-0">{title}</h2>
+        <Heading level={getHeadingLevel(headingLevel)} className="max-w-p mb-0">
+          {title}
+        </Heading>
         <div className="">
           <RichText
             richText={richText}

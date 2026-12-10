@@ -1,9 +1,12 @@
 import { SectionHeaderProps } from "@/lib/sanity/queries/sections";
 import { SanityButtons } from "./sanity-buttons";
 import { twMerge } from "tailwind-merge";
+import { Heading } from "@/components/heading";
+import { getHeadingLevel } from "@/lib/heading-level";
 
 export default function SectionHeader({
   title,
+  headingLevel,
   buttons,
   className,
 }: SectionHeaderProps & { className?: string }) {
@@ -15,7 +18,8 @@ export default function SectionHeader({
       )}
     >
       {title && (
-        <h2
+        <Heading
+          level={getHeadingLevel(headingLevel)}
           className="text-balance mb-0"
           dangerouslySetInnerHTML={{ __html: title }}
         />

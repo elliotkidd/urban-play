@@ -10,9 +10,12 @@ import { twMerge } from "tailwind-merge";
 import { motion } from "motion/react";
 import { sectionAnimationConfig } from "@/lib/motion";
 import { Fragment } from "react";
+import { Heading } from "@/components/heading";
+import { getHeadingLevel } from "@/lib/heading-level";
 
 export function FAQsAccordion({
   title,
+  headingLevel,
   faqs,
   smallWrapper,
 }: FAQAccordionProps) {
@@ -22,7 +25,9 @@ export function FAQsAccordion({
       className={twMerge("wrapper", smallWrapper && "wrapper--small")}
     >
       <div className="flex justify-between prose mb-fluid-sm">
-        <h2 className="h2">{title}</h2>
+        <Heading level={getHeadingLevel(headingLevel)} className="h2">
+          {title}
+        </Heading>
       </div>
       <Accordion
         type="single"

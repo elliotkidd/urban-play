@@ -8,17 +8,22 @@ import {
   opacityStaggerChildrenConfig,
 } from "@/lib/motion";
 import { ArrowDownRightIcon } from "lucide-react";
+import { Heading } from "@/components/heading";
+import { getHeadingLevel } from "@/lib/heading-level";
 
-function Team({ title, teamMembers, smallWrapper }: TeamProps) {
+function Team({ title, headingLevel, teamMembers, smallWrapper }: TeamProps) {
   return (
     <motion.div
       {...sectionAnimationConfig}
       className={twMerge("wrapper prose", smallWrapper && "wrapper--small")}
     >
-      <h2 className="lg:hidden text-[11px] uppercase leading-[120%] font-body flex items-center gap-1">
+      <Heading
+        level={getHeadingLevel(headingLevel)}
+        className="lg:hidden text-[11px] uppercase leading-[120%] font-body tracking-wide flex items-center gap-1"
+      >
         {title}
         <ArrowDownRightIcon className="w-4 h-4" />
-      </h2>
+      </Heading>
       <motion.ul
         {...opacityStaggerChildrenConfig}
         className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-2 gap-y-fluid-md lg:gap-x-fluid-xs not-prose"

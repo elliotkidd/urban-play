@@ -2,7 +2,11 @@ import { HelpCircle as icon } from "lucide-react";
 import { defineField, defineType } from "sanity";
 
 import { GROUP, SECTION_GROUPS } from "../../utils/constant";
-import { colorPickerField, sectionSettings } from "../common";
+import {
+  colorPickerField,
+  headingLevelField,
+  sectionSettings,
+} from "../common";
 
 export const faqsAccordion = defineType({
   name: "faqsAccordion",
@@ -17,6 +21,10 @@ export const faqsAccordion = defineType({
       title: "Title",
       description: "The large text that is the primary focus of the block",
       validation: (Rule) => Rule.required(),
+      group: GROUP.MAIN_CONTENT,
+    }),
+    defineField({
+      ...headingLevelField,
       group: GROUP.MAIN_CONTENT,
     }),
     ...sectionSettings,

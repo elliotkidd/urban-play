@@ -172,3 +172,19 @@
     }
   }
 }
+
+// Both navbars are always in the page, so search engines get every menu link at
+// any screen size. Keep the 768px in step with use-is-mobile.ts.
+@media (max-width: 768px) {
+  #navbar,
+  .navbar-logo,
+  .nav-drawer-overlay {
+    display: none;
+  }
+}
+
+@media (min-width: 769px) {
+  #mobile-navbar {
+    display: none;
+  }
+}

@@ -11,6 +11,7 @@ import { getColorSchemeStyle } from "@/utils/utils";
 import { Link } from "next-view-transitions";
 import BlogGrid, { BlogGridSkeleton } from "../components/BlogGrid";
 import { Suspense } from "react";
+import { hasH1Title } from "@/lib/heading-level";
 
 async function fetchBlogPage(): Promise<{ data: BlogIndexPage }> {
   return await sanityFetch({
@@ -65,7 +66,8 @@ export default async function BlogPage({
       className="bg-background text-text"
       style={getColorSchemeStyle(colorScheme)}
     >
-      <h1 className="sr-only">{title}</h1>
+      {/* A hidden H1 in case the sections don't show one */}
+      {!hasH1Title(pageBuilder) && <h1 className="sr-only">{title}</h1>}
       {featuredBlog && (
         <section className="mb-fluid-xs">
           {featuredBlog.image && (

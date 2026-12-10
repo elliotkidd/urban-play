@@ -2,20 +2,13 @@ import { create } from "zustand";
 import { ColorSchemeFragment } from "@/lib/sanity/queries/fragments";
 
 interface ColorSchemeStore {
-  colorScheme: ColorSchemeFragment;
+  // Null until a section sets it, so the navbar starts in its default scheme
+  colorScheme: ColorSchemeFragment | null;
   setColorScheme: (colorScheme: ColorSchemeFragment) => void;
 }
 
 const useStore = create<ColorSchemeStore>((set) => ({
-  colorScheme: {
-    name: "light",
-    background: { rgb: { r: 0, g: 0, b: 0 } },
-    text: { rgb: { r: 0, g: 0, b: 0 } },
-    primaryButton: { rgb: { r: 0, g: 0, b: 0 } },
-    secondaryButton: { rgb: { r: 0, g: 0, b: 0 } },
-    navBarBackground: { rgb: { r: 0, g: 0, b: 0 } },
-    navBarText: { rgb: { r: 0, g: 0, b: 0 } },
-  },
+  colorScheme: null,
   setColorScheme: (colorScheme: ColorSchemeFragment) => set({ colorScheme }),
 }));
 
