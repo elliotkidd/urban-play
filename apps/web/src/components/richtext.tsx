@@ -7,10 +7,13 @@ import {
 
 import { parseChildrenToSlug } from "@/utils";
 import SanityImage from "./sanity-image";
+import { SanityButtons } from "./sanity-buttons";
 import { twMerge } from "tailwind-merge";
 import { cn } from "@/lib/utils";
 import { YoutubeEmbed } from "./YoutubeEmbed";
 
+// Links and buttons use pointer-events-auto because some sections turn off
+// clicks on their text, so the video behind gets them
 const components: Partial<PortableTextReactComponents> = {
   block: {
     normal: ({ children }) => {
@@ -72,28 +75,17 @@ const components: Partial<PortableTextReactComponents> = {
       </code>
     ),
     customLink: ({ children, value }) => {
-      const nested = value?.customLink;
-      const resolvedHref = nested
-        ? nested.linkType === "external"
-          ? nested.external
-          : value?.href
-        : value?.href;
-      const openInNewTab = nested ? nested.openInNewTab : value?.openInNewTab;
+      const { href, openInNewTab } = value?.customLink ?? value ?? {};
 
-      if (!resolvedHref || resolvedHref === "#") {
-        return (
-          <span className="underline decoration-dotted underline-offset-2">
-            Link Broken
-          </span>
-        );
-      }
+      // The linked page may have been unpublished, so just show the words
+      if (!href || href === "#") return <>{children}</>;
 
       return (
         <Link
-          className="underline decoration-dotted underline-offset-2"
-          href={resolvedHref}
+          className="text-inherit [font-weight:inherit] underline decoration-dotted underline-offset-2 pointer-events-auto"
+          href={href}
           prefetch={false}
-          aria-label={`Link to ${resolvedHref}`}
+          aria-label={`Link to ${href}`}
           target={openInNewTab ? "_blank" : "_self"}
         >
           {children}
@@ -127,6 +119,14 @@ const components: Partial<PortableTextReactComponents> = {
     video: ({ value }) => {
       return <YoutubeEmbed url={value.url} />;
     },
+    buttonGroup: ({ value }) => (
+      <SanityButtons
+        buttons={value.buttons}
+        className="rich-text-buttons not-prose my-6 flex-row flex-wrap pointer-events-auto"
+        // Text columns can be narrow, so long labels wrap
+        buttonClassName="btn--wrap"
+      />
+    ),
   },
   hardBreak: () => <br />,
 };

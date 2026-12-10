@@ -268,7 +268,8 @@ h6 {
   h6,
   p,
   ul,
-  ol {
+  ol,
+  .rich-text-buttons {
     @apply max-w-section-heading mx-auto;
   }
 }

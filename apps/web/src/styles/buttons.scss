@@ -14,6 +14,11 @@
     @apply h-[44px] lg:h-auto p-[20px] lg:py-[20px] lg:px-[35px];
   }
 
+  // Lets long labels run onto a second line. One-line buttons stay the same size
+  &--wrap {
+    @apply text-wrap h-auto min-h-[44px] py-3 lg:py-[20px];
+  }
+
   &--icon-size {
     padding: 0;
     height: 35px;
@@ -43,6 +48,18 @@
 
 .link {
   @apply text-lg font-bold underline;
+}
+
+// Elsewhere these get their underline from the text styles around them, which
+// button groups in rich text opt out of
+.rich-text-buttons .btn--link {
+  @apply inline-flex items-center px-0 text-base font-medium text-text;
+
+  line-height: 120%;
+
+  > span > span {
+    @apply underline;
+  }
 }
 
 .submit-button {
