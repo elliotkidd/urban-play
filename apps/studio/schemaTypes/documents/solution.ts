@@ -25,6 +25,9 @@ export const solution = defineType({
       type: "image",
       title: "Image",
       group: GROUP.MAIN_CONTENT,
+      options: {
+        hotspot: true,
+      },
     }),
     defineField({
       name: "description",

@@ -24,7 +24,11 @@ export const process = defineType({
         {
           type: "object",
           fields: [
-            defineField({ name: "image", type: "image" }),
+            defineField({
+              name: "image",
+              type: "image",
+              options: { hotspot: true },
+            }),
             defineField({ name: "heading", type: "string" }),
             defineField({ name: "description", type: "text" }),
           ],

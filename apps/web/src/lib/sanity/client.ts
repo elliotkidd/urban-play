@@ -16,7 +16,7 @@ export const client = createClient({
   },
 });
 
-const imageBuilder = createImageUrlBuilder({
+export const imageBuilder = createImageUrlBuilder({
   projectId: projectId,
   dataset: dataset,
 });

@@ -18,6 +18,9 @@ export const contentBlock = defineField({
           name: "source",
           title: "Source",
           type: "image",
+          options: {
+            hotspot: true,
+          },
         }),
         defineField({
           name: "aspectRatio",

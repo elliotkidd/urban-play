@@ -22,7 +22,7 @@ export const socialMedia = defineType({
       title: "Images",
       type: "array",
       group: GROUP.MAIN_CONTENT,
-      of: [{ type: "image" }],
+      of: [{ type: "image", options: { hotspot: true } }],
     }),
     ...sectionSettings,
   ],

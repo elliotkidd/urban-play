@@ -1,6 +1,7 @@
 "use client";
 
 import { client } from "@/lib/sanity/client";
+import { getHotspotPosition } from "@/lib/sanity/image";
 import { ImageType } from "@/lib/sanity/queries/fragments";
 import { useNextSanityImage } from "next-sanity-image";
 import Image from "next/image";
@@ -31,8 +32,8 @@ export default function SanityImage({
   const imageProps: any = useNextSanityImage(client, src, {
     imageBuilder: (imageUrlBuilder, options) => {
       return imageUrlBuilder
-        .width(width || options.originalImageDimensions.width)
-        .height(height || options.originalImageDimensions.height)
+        .width(width || Math.round(options.croppedImageDimensions.width))
+        .height(height || Math.round(options.croppedImageDimensions.height))
         .quality(80);
     },
   });
@@ -49,9 +50,11 @@ export default function SanityImage({
       loader={loader}
       alt={src?.alt || alt || ""}
       placeholder="blur"
-      style={{ maxWidth: "100%", ...style }}
-      height={height ? height : src?.height || undefined}
-      width={width ? width : src?.width || undefined}
+      style={{
+        maxWidth: "100%",
+        objectPosition: getHotspotPosition(src, imageProps.src),
+        ...style,
+      }}
       className={className}
       blurDataURL={src?.lqip || undefined}
       sizes={sizes}

@@ -29,7 +29,7 @@ export function ImageLinkCard({
           <SanityImage
             src={image}
             alt={title}
-            className="object-cover pointer-events-none group-hover:scale-105 duration-500"
+            className="w-full h-full object-cover pointer-events-none group-hover:scale-105 duration-500"
           />
         )}
       </div>
