@@ -15,7 +15,7 @@ export const imageMarquee = defineType({
     defineField({
       name: "images",
       type: "array",
-      of: [{ type: "image" }],
+      of: [{ type: "image", options: { hotspot: true } }],
       description: "Add images to the marquee",
       title: "Images",
       group: GROUP.MAIN_CONTENT,

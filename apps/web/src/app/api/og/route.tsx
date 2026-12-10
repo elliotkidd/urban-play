@@ -1,8 +1,10 @@
 /* eslint-disable react/no-unknown-property */
 /* eslint-disable @next/next/no-img-element */
+import type { SanityImageSource } from "@sanity/asset-utils";
 import { ImageResponse } from "next/og";
 import type { ImageResponseOptions } from "next/server";
 
+import { imageBuilder } from "@/lib/sanity/client";
 import { getTitleCase } from "@/utils";
 
 import { getOgMetaData } from "./og-config";
@@ -23,8 +25,12 @@ const errorContent = (
 );
 
 type SeoImageRenderProps = {
-  seoImage: string;
+  seoImage: SanityImageSource;
 };
+
+// Trims to the exact size, following the crop and hotspot set in the Studio
+const getImageUrl = (image: SanityImageSource, width: number, height: number) =>
+  imageBuilder.image(image).width(width).height(height).dpr(2).fit("max").url();
 
 type ContentProps = Record<string, string>;
 
@@ -41,7 +47,12 @@ type ContentProps = Record<string, string>;
 const seoImageRender = ({ seoImage }: SeoImageRenderProps) => {
   return (
     <div tw="flex flex-col w-full h-full items-center justify-center">
-      <img src={seoImage} alt="SEO preview" width={1200} height={630} />
+      <img
+        src={getImageUrl(seoImage, 1200, 630)}
+        alt="SEO preview"
+        width={1200}
+        height={630}
+      />
     </div>
   );
 };
@@ -109,7 +120,7 @@ const dominantColorSeoImageRender = ({
           <div tw="flex relative w-full h-full">
             {image ? (
               <img
-                src={image}
+                src={getImageUrl(image, 566, 566)}
                 tw="w-full h-full rounded-3xl shadow-2xl"
                 width={566}
                 height={566}

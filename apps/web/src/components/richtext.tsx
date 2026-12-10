@@ -10,6 +10,7 @@ import SanityImage from "./sanity-image";
 import { SanityButtons } from "./sanity-buttons";
 import { twMerge } from "tailwind-merge";
 import { cn } from "@/lib/utils";
+import { getCroppedAspectRatio } from "@/lib/sanity/image";
 import { YoutubeEmbed } from "./YoutubeEmbed";
 
 // Links and buttons use pointer-events-auto because some sections turn off
@@ -103,15 +104,17 @@ const components: Partial<PortableTextReactComponents> = {
   },
   types: {
     image: ({ value }) => {
+      const isPortrait = getCroppedAspectRatio(value) < 1;
+
       return (
         <SanityImage
           src={value}
           style={{
-            maxWidth: value.aspectRatio < 1 ? "870px" : "100%",
+            maxWidth: isPortrait ? "870px" : "100%",
           }}
           className={cn(
             "my-fluid-lg w-full overflow-hidden object-cover rounded-lg",
-            value.aspectRatio < 1 && "max-w-section-heading mx-auto",
+            isPortrait && "max-w-section-heading mx-auto",
           )}
         />
       );

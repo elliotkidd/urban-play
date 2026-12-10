@@ -1,5 +1,6 @@
 import { twMerge } from "tailwind-merge";
 import SanityImage from "../sanity-image";
+import { getCroppedAspectRatio } from "@/lib/sanity/image";
 import SectionHeader from "../section-header";
 import { ImageMarqueeProps } from "@/lib/sanity/queries/sections";
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -62,12 +63,13 @@ export default function ImageMarqueeSection({
                 key={index}
                 style={{
                   width: "auto",
-                  aspectRatio: image.aspectRatio,
+                  aspectRatio: getCroppedAspectRatio(image),
                 }}
                 className="rounded-lg overflow-hidden"
               >
                 <SanityImage
                   src={image}
+                  className="w-full h-full object-cover"
                   sizes="(max-width: 768px) 100vw, 33vw"
                 />
               </SwiperSlide>
