@@ -1,6 +1,7 @@
 import { defineField } from "sanity";
 
 import { GROUP } from "../utils/constant";
+import { HEADING_LEVELS } from "../utils/heading-level";
 import { PathnameFieldComponent } from "../components/slug-field-component";
 import { createSlug, isUnique } from "../utils/slug";
 
@@ -43,11 +44,30 @@ export const titleField = defineField({
   title: "Title",
 });
 
+// Which heading a title is for search engines and screen readers. Titles keep
+// their designed look whichever level is picked.
+export const headingLevelField = defineField({
+  name: "headingLevel",
+  title: "Heading Level",
+  type: "string",
+  description:
+    "For search engines; it doesn't change how the title looks. Each page should have one H1 for its main title, with H2 to H4 for the titles below it. If none is picked, this title is H2. If no title on the page is H1, the page's name is added as a hidden one.",
+  initialValue: "h2",
+  options: {
+    list: HEADING_LEVELS.map((level) => ({
+      title: level.toUpperCase(),
+      value: level,
+    })),
+    layout: "radio",
+    direction: "horizontal",
+  },
+});
+
 export const sectionHeaderField = defineField({
   name: "sectionHeader",
   type: "object",
   group: GROUP.MAIN_CONTENT,
-  fields: [titleField, buttonsField],
+  fields: [titleField, headingLevelField, buttonsField],
 });
 
 export const iconField = defineField({

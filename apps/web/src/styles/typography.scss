@@ -217,6 +217,17 @@ h2 {
   @apply uppercase;
 }
 
+// Section titles are designed as H2s but can be any heading level (see
+// components/heading.tsx), so they keep the H2 look whichever tag they use.
+// Kept low in specificity so classes on the title still win.
+@layer base {
+  :is(h1, h3, h4):where([data-heading-style="h2"]) {
+    text-transform: uppercase;
+    text-wrap: balance;
+    letter-spacing: inherit;
+  }
+}
+
 h2,
 h3,
 h4 {
@@ -257,7 +268,8 @@ h6 {
   h6,
   p,
   ul,
-  ol {
+  ol,
+  .rich-text-buttons {
     @apply max-w-section-heading mx-auto;
   }
 }

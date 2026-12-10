@@ -16,6 +16,8 @@ import { customEase, sectionAnimationConfig } from "@/lib/motion";
 import SectionHeader from "../section-header";
 import { cn } from "@/lib/utils";
 import { SanityButtons } from "../sanity-buttons";
+import { Heading } from "@/components/heading";
+import { getHeadingLevel } from "@/lib/heading-level";
 
 const SLIDE_VARIANTS = {
   initial: { opacity: 0 },
@@ -453,7 +455,7 @@ function DesktopHotspotImageCarousel({
   images: ImageWithHotspotProps[];
   sectionHeader: SectionHeaderProps;
 }) {
-  const { title, buttons } = sectionHeader;
+  const { title, headingLevel, buttons } = sectionHeader;
   const [currentIndex, setCurrentIndex] = useState<number>(0);
   const [activeHotspot, setActiveHotspot] = useState<number | null>(null);
 
@@ -476,9 +478,12 @@ function DesktopHotspotImageCarousel({
           )}
         >
           {title && (
-            <h2 className="max-w-[750px] text-4xl leading-[95%] font-heading text-balance text-white">
+            <Heading
+              level={getHeadingLevel(headingLevel)}
+              className="max-w-[750px] text-4xl leading-[95%] font-heading tracking-tight text-balance text-white"
+            >
               {title}
-            </h2>
+            </Heading>
           )}
           {buttons && (
             <SanityButtons

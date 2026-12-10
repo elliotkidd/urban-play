@@ -22,6 +22,7 @@ const REMOVE_MARGIN_FRAGMENTS = {
 const SECTION_HEADER_FRAGMENT = {
   _type: q.literal("sectionHeader"),
   title: q.string(),
+  headingLevel: q.string().nullable(),
   buttons: q(`buttons[]`, { isArray: true }).grab(BUTTON_FRAGMENT).nullable(),
 } satisfies Selection;
 
@@ -48,6 +49,7 @@ export const HERO_FRAGMENT = {
   _type: q.literal("heroSection"),
   _key: q.string(),
   title: q.string(),
+  headingLevel: q.string().nullable(),
   richText: q(`richText[]`, { isArray: true })
     .select(RICHTEXT_BLOCKS)
     .nullable(),
@@ -77,6 +79,7 @@ export type DividerProps = TypeFromSelection<typeof dividerFragment>;
 export const PAGE_HEADER_FRAGMENT = {
   _type: q.literal("pageHeader"),
   title: q.string(),
+  headingLevel: q.string().nullable(),
   richText: q(`richText[]`, { isArray: true })
     .select(RICHTEXT_BLOCKS)
     .nullable(),
@@ -203,6 +206,7 @@ const CTA_FRAGMENT = {
     .select(RICHTEXT_BLOCKS)
     .nullable(),
   title: q.string(),
+  headingLevel: q.string().nullable(),
   image: q("image").grab(IMAGE_FRAGMENT).nullable(),
   video: q("video.asset").deref().grabOne("url", q.string()).nullable(),
   vimeoUrl: q.string().nullable(),
@@ -235,6 +239,7 @@ const AWARDS_ACCORDION_FRAGMENT = {
   _type: q.literal("awardsAccordion"),
   _key: q.string(),
   title: q.string(),
+  headingLevel: q.string().nullable(),
   categories: q.number(),
   awards: q("*", { isArray: true })
     .filterByType("award")
@@ -257,6 +262,7 @@ const TEAM_FRAGMENT = {
   _type: q.literal("team"),
   _key: q.string(),
   title: q.string(),
+  headingLevel: q.string().nullable(),
   teamMembers: q("teamMembers[]", { isArray: true })
     .deref()
     .grab({
@@ -411,6 +417,7 @@ const FAQ_ACCORDION_FRAGMENT = {
   _type: q.literal("faqAccordion"),
   _key: q.string(),
   title: q.string(),
+  headingLevel: q.string().nullable(),
   faqs: q("*", { isArray: true })
     .filterByType("faq")
     .grab({
@@ -458,6 +465,7 @@ const CONTACT_FRAGMENT = {
   _type: q.literal("contact"),
   _key: q.string(),
   title: q.string(),
+  headingLevel: q.string().nullable(),
   form: FORM_FRAGMENT,
   globalSettings: q("*")
     .filterByType("settings")

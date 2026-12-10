@@ -14,6 +14,15 @@ function withOpacityValue(variable: string) {
   };
 }
 
+const h2Style = (theme: any) => ({
+  fontFamily: `${theme("fontFamily.heading").join(", ")}`,
+  fontSize: "var(--text-3xl)",
+  fontWeight: 900,
+  marginTop: "1.2rem",
+  marginBottom: "1.2rem",
+  lineHeight: "90%",
+});
+
 const config: Config = {
   darkMode: ["class"],
   content: [
@@ -161,13 +170,24 @@ const config: Config = {
             "--tw-prose-invert-pre-bg": theme("colors.text/0.1"),
             "--tw-prose-invert-th-borders": theme("colors.text/0.5"),
             "--tw-prose-invert-td-borders": theme("colors.text/0.1"),
-            h2: {
-              fontFamily: `${theme("fontFamily.heading").join(", ")}`,
-              fontSize: "var(--text-3xl)",
-              fontWeight: 900,
-              marginTop: "1.2rem",
-              marginBottom: "1.2rem",
-              lineHeight: "90%",
+            h2: h2Style(theme),
+            // Section titles are designed as H2s but can be any heading level
+            // (see components/heading.tsx), so they keep the H2 look whichever
+            // tag they use
+            '[data-heading-style="h2"]': {
+              ...h2Style(theme),
+              letterSpacing: "inherit",
+            },
+            '[data-heading-style="h2"] + *': {
+              marginTop: "0",
+            },
+            // Repeats the plugin's first and last child rules, which the rule
+            // above would otherwise override
+            '> [data-heading-style="h2"]:first-child': {
+              marginTop: "0",
+            },
+            '> [data-heading-style="h2"]:last-child': {
+              marginBottom: "0",
             },
             h3: {
               fontFamily: `${theme("fontFamily.body").join(", ")}`,

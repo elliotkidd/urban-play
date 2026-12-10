@@ -1,6 +1,8 @@
 import { ImageIcon, LinkIcon } from "@sanity/icons";
-import { YoutubeIcon } from "lucide-react";
+import { SquareMousePointer, YoutubeIcon } from "lucide-react";
 import { defineArrayMember, defineField, defineType } from "sanity";
+
+import { buttonsField } from "../common";
 
 const leadRender = ({ children }: { children: React.ReactNode }) => {
   return <p style={{ fontSize: "1.25rem", fontWeight: "700" }}>{children}</p>;
@@ -74,6 +76,31 @@ const richTextMembers = [
         title: "YouTube Video URL",
       }),
     ],
+  }),
+  defineArrayMember({
+    name: "buttonGroup",
+    type: "object",
+    title: "Button Group",
+    icon: SquareMousePointer,
+    fields: [
+      defineField({
+        ...buttonsField,
+        title: "Buttons",
+        description:
+          "Buttons sit next to each other, and move onto a new line if they don't fit.",
+        validation: (Rule) =>
+          Rule.required().min(1).error("Add at least one button"),
+      }),
+    ],
+    preview: {
+      select: { buttons: "buttons" },
+      prepare: ({ buttons }: { buttons?: { text?: string }[] }) => ({
+        title:
+          buttons?.map(({ text }) => text || "Untitled Button").join(" | ") ||
+          "No buttons yet",
+        subtitle: "Button Group",
+      }),
+    },
   }),
 ];
 

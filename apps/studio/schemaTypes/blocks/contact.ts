@@ -1,6 +1,10 @@
 import { defineField, defineType } from "sanity";
 import { GROUP, SECTION_GROUPS } from "../../utils/constant";
-import { colorPickerField, sectionSettings } from "../common";
+import {
+  colorPickerField,
+  headingLevelField,
+  sectionSettings,
+} from "../common";
 import { Mail as icon } from "lucide-react";
 
 export const contact = defineType({
@@ -15,6 +19,10 @@ export const contact = defineType({
       name: "title",
       title: "Title",
       type: "string",
+      group: GROUP.MAIN_CONTENT,
+    }),
+    defineField({
+      ...headingLevelField,
       group: GROUP.MAIN_CONTENT,
     }),
     defineField({

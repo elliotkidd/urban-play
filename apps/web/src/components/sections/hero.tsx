@@ -1,9 +1,10 @@
 import { RichText } from "../richtext";
 import SanityImage from "../sanity-image";
 import { HeroProps } from "@/lib/sanity/queries/sections";
-import { twMerge } from "tailwind-merge";
 import { VimeoVideo } from "../VimeoVideo";
 import { extractVimeoId } from "@/utils/utils";
+import { Heading } from "@/components/heading";
+import { getHeadingLevel } from "@/lib/heading-level";
 
 const heroSVG = (
   <svg viewBox="0 0 1677 184" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -16,6 +17,7 @@ const heroSVG = (
 
 export function HeroBlock({
   title,
+  headingLevel,
   image,
   richText,
   video,
@@ -61,7 +63,9 @@ export function HeroBlock({
           richText={richText}
           className="max-w-p prose-white mb-fluid-xs"
         />
-        <h2 className={twMerge("sr-only")}>{title}</h2>
+        <Heading level={getHeadingLevel(headingLevel)} className="sr-only">
+          {title}
+        </Heading>
         {heroSVG}
       </div>
     </>

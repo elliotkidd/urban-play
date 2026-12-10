@@ -4,10 +4,12 @@ import { motion } from "motion/react";
 import { sectionAnimationConfig } from "@/lib/motion";
 import { Form } from "../Form";
 import { GoogleReCaptchaProvider } from "react-google-recaptcha-v3";
+import { Heading } from "@/components/heading";
+import { getHeadingLevel } from "@/lib/heading-level";
 
 const RECAPTCHA_SITE_KEY = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY;
 
-function Contact({ title, globalSettings, form }: ContactProps) {
+function Contact({ title, headingLevel, globalSettings, form }: ContactProps) {
   const { contactDetails, socialLinks } = globalSettings;
   const { instagram, facebook, twitter, linkedin, youtube } = socialLinks ?? {};
   const { phone, address, email } = contactDetails;
@@ -37,7 +39,12 @@ function Contact({ title, globalSettings, form }: ContactProps) {
       className="wrapper grid grid-cols-1 gap-fluid lg:grid-cols-3 py-fluid-xs"
     >
       <div className="prose">
-        <h2 className="h2 mb-fluid-sm">{title}</h2>
+        <Heading
+          level={getHeadingLevel(headingLevel)}
+          className="h2 mb-fluid-sm"
+        >
+          {title}
+        </Heading>
         <div className="space-y-fluid-sm">
           {socialLinks && (
             <div className="not-prose leading-none space-y-1 text-base">

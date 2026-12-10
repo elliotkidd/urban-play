@@ -71,39 +71,6 @@ type CreateIndexList = {
   context: StructureResolverContext;
 };
 
-// "Home Page" opens the page picked in Global Settings, or Global Settings
-// itself if none is picked yet
-const createPagesList = ({
-  S,
-  context,
-}: {
-  S: StructureBuilder;
-  context: StructureResolverContext;
-}) =>
-  S.listItem()
-    .title("Pages")
-    .icon(BookA)
-    .child(
-      S.list()
-        .title("Pages")
-        .items([
-          S.listItem()
-            .id("homePage")
-            .title("Home Page")
-            .icon(BookA)
-            .child(async () => {
-              const homePageId = await context
-                .getClient({ apiVersion: "2025-02-19" })
-                .fetch<string | null>(`*[_id == "settings"][0].homePage._ref`);
-
-              return homePageId
-                ? S.document().schemaType("page").documentId(homePageId)
-                : S.document().schemaType("settings").documentId("settings");
-            }),
-          S.documentTypeListItem("page").title("Pages").icon(File),
-        ]),
-    );
-
 const createIndexListWithOrderableItems = ({
   S,
   index,
@@ -146,7 +113,7 @@ export const structure = (
   return S.list()
     .title("Content")
     .items([
-      createPagesList({ S, context }),
+      createList({ S, type: "page", title: "Pages", icon: BookA }),
       S.divider(),
       createIndexListWithOrderableItems({
         S,

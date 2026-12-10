@@ -4,6 +4,7 @@ import { defineField, defineType } from "sanity";
 import { GROUP, SECTION_GROUPS } from "../../utils/constant";
 import {
   colorPickerField,
+  headingLevelField,
   imageField,
   marginSettingsFields,
   richTextField,
@@ -22,6 +23,10 @@ export const hero = defineType({
       name: "title",
       type: "string",
       title: "Title",
+      group: GROUP.MAIN_CONTENT,
+    }),
+    defineField({
+      ...headingLevelField,
       group: GROUP.MAIN_CONTENT,
     }),
     defineField({

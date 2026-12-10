@@ -1,9 +1,9 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
+import { motion, type Variants } from "motion/react";
 import { useTransitionRouter } from "next-view-transitions";
 import Link from "next/link";
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 import { useLenisNavigation } from "@/hooks/use-lenis-navigation";
 import { useLenis } from "@/lib/lenis";
@@ -24,23 +24,36 @@ import {
   YoutubeIcon,
 } from "./social-icons";
 
+const CLOSE_DURATION = 0.2;
+
 // These timings line up with the backdrop transitions in navbar.scss: the
 // bar items fade out, the backdrop grows down, then the drawer items fade in
-const drawerVariants = {
+const drawerVariants: Variants = {
   open: {
-    transition: { delayChildren: 0.6, staggerChildren: 0.04 },
+    opacity: 1,
+    visibility: "visible",
+    transition: {
+      duration: 0,
+      delayChildren: 0.6,
+      staggerChildren: 0.04,
+    },
   },
-  closed: {},
   // Skip the fade when a link was clicked, so the page transition starts clean
-  exit: (instant: boolean) => ({
+  closed: (instant: boolean) => ({
     opacity: 0,
-    transition: { duration: instant ? 0 : 0.2 },
+    transition: { duration: instant ? 0 : CLOSE_DURATION },
+    transitionEnd: { visibility: "hidden" },
   }),
 };
 
 const drawerItemVariants = {
   open: { opacity: 1, y: 0, transition: { duration: 0.4, ease: "easeOut" } },
-  closed: { opacity: 0, y: 8 },
+  // Wait for the drawer to fade out before going back to the start position
+  closed: {
+    opacity: 0,
+    y: 8,
+    transition: { duration: 0, delay: CLOSE_DURATION },
+  },
 };
 
 const HEADING_CLASS_NAME =
@@ -131,33 +144,32 @@ function DrawerColumnItem({
         <span>{column.title}</span>
         <PlusMinusIcon isOpen={isExpanded} />
       </button>
-      <AnimatePresence initial={false}>
-        {isExpanded && (
-          <motion.div
-            id={panelId}
-            key="links"
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.4, ease: [0.65, 0, 0.35, 1] }}
-            className="overflow-hidden"
-          >
-            <ul className="columns-2 gap-4 pt-4 text-[16px] leading-[1.6]">
-              {column.links?.map((link) => (
-                <li key={link._key}>
-                  <DrawerLink
-                    url={link.url}
-                    onNavigate={onNavigate}
-                    className="transition-opacity duration-500 hover:opacity-60"
-                  >
-                    {link.name}
-                  </DrawerLink>
-                </li>
-              ))}
-            </ul>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <motion.div
+        id={panelId}
+        inert={!isExpanded}
+        initial={false}
+        animate={
+          isExpanded
+            ? { height: "auto", opacity: 1 }
+            : { height: 0, opacity: 0 }
+        }
+        transition={{ duration: 0.4, ease: [0.65, 0, 0.35, 1] }}
+        className="overflow-hidden"
+      >
+        <ul className="columns-2 gap-4 pt-4 text-[16px] leading-[1.6]">
+          {column.links?.map((link) => (
+            <li key={link._key}>
+              <DrawerLink
+                url={link.url}
+                onNavigate={onNavigate}
+                className="transition-opacity duration-500 hover:opacity-60"
+              >
+                {link.name}
+              </DrawerLink>
+            </li>
+          ))}
+        </ul>
+      </motion.div>
     </div>
   );
 }
@@ -198,6 +210,7 @@ function DrawerSocialLinks({
   );
 }
 
+// Always in the page, even when closed, so search engines find its links
 export function NavDrawer({
   navbarData,
   isOpen,
@@ -214,6 +227,7 @@ export function NavDrawer({
   const { drawerColumns, columns, newsletterButtonText, settings } =
     navbarData ?? {};
   const [expandedKey, setExpandedKey] = useState<string | null>(null);
+  const listRef = useRef<HTMLUListElement>(null);
   const router = useTransitionRouter();
   const lenis = useLenis();
   const { handleNavigation } = useLenisNavigation();
@@ -239,67 +253,67 @@ export function NavDrawer({
     router.push(href, { onTransitionReady: PageAnimation });
   };
 
+  // Once it's out of sight, start fresh for the next time it opens
+  const handleAnimationComplete = (variant: unknown) => {
+    if (variant !== "closed") return;
+    setExpandedKey(null);
+    listRef.current?.scrollTo({ top: 0, behavior: "instant" });
+  };
+
   return (
-    <AnimatePresence
+    <motion.nav
+      id="nav-drawer"
+      aria-label="Menu"
+      inert={!isOpen}
+      initial={false}
+      animate={isOpen ? "open" : "closed"}
       custom={instantClose}
-      onExitComplete={() => setExpandedKey(null)}
+      variants={drawerVariants}
+      onAnimationComplete={handleAnimationComplete}
+      className="nav-drawer"
     >
-      {isOpen && (
-        <motion.nav
-          id="nav-drawer"
-          aria-label="Menu"
-          key="nav-drawer"
-          initial="closed"
-          animate="open"
-          exit="exit"
-          custom={instantClose}
-          variants={drawerVariants}
-          className="nav-drawer"
-        >
-          <ul className="nav-drawer-items" data-lenis-prevent>
-            {items.map((column: DrawerColumn) => (
-              <motion.li key={column._key} variants={drawerItemVariants}>
-                {column._type === "navbarColumn" ? (
-                  <DrawerColumnItem
-                    column={column as NavBarColumnType}
-                    isExpanded={expandedKey === column._key}
-                    onToggle={() =>
-                      setExpandedKey((key) =>
-                        key === column._key ? null : column._key,
-                      )
-                    }
-                    onNavigate={navigate}
-                  />
-                ) : (
-                  <DrawerLink
-                    url={(column as NavBarLinkType).url}
-                    onNavigate={navigate}
-                    className={cn(HEADING_CLASS_NAME, "block")}
-                  >
-                    {(column as NavBarLinkType).name}
-                  </DrawerLink>
-                )}
-              </motion.li>
-            ))}
-          </ul>
-          <div className="p-5">
-            <motion.div
-              variants={drawerItemVariants}
-              // The right padding lines the last icon up with the close button
-              className="flex items-center gap-1 border-t border-nav-bar-text/20 pt-5"
-            >
-              <button
-                type="button"
-                className="btn btn--header-size btn--header"
-                onClick={openNewsletter}
+      <ul ref={listRef} className="nav-drawer-items" data-lenis-prevent>
+        {items.map((column: DrawerColumn) => (
+          <motion.li key={column._key} variants={drawerItemVariants}>
+            {column._type === "navbarColumn" ? (
+              <DrawerColumnItem
+                column={column as NavBarColumnType}
+                isExpanded={expandedKey === column._key}
+                onToggle={() =>
+                  setExpandedKey((key) =>
+                    key === column._key ? null : column._key,
+                  )
+                }
+                onNavigate={navigate}
+              />
+            ) : (
+              <DrawerLink
+                url={(column as NavBarLinkType).url}
+                onNavigate={navigate}
+                className={cn(HEADING_CLASS_NAME, "block")}
               >
-                {newsletterButtonText || "Join our newsletter"}
-              </button>
-              <DrawerSocialLinks socialLinks={settings?.socialLinks} />
-            </motion.div>
-          </div>
-        </motion.nav>
-      )}
-    </AnimatePresence>
+                {(column as NavBarLinkType).name}
+              </DrawerLink>
+            )}
+          </motion.li>
+        ))}
+      </ul>
+      <div className="p-5">
+        <motion.div
+          variants={drawerItemVariants}
+          // The right padding lines the last icon up with the close button
+          className="flex items-center gap-1 border-t border-nav-bar-text/20 pt-5"
+        >
+          <button
+            type="button"
+            className="btn btn--header-size btn--header"
+            onClick={openNewsletter}
+          >
+            {newsletterButtonText || "Join our newsletter"}
+          </button>
+          <DrawerSocialLinks socialLinks={settings?.socialLinks} />
+        </motion.div>
+      </div>
+    </motion.nav>
   );
 }

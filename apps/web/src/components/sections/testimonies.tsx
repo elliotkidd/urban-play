@@ -9,13 +9,15 @@ import { sectionAnimationConfig } from "@/lib/motion";
 import type { Swiper as SwiperType } from "swiper";
 import "swiper/css";
 import "swiper/css/effect-fade";
+import { Heading } from "@/components/heading";
+import { getHeadingLevel } from "@/lib/heading-level";
 
 export default function TestimoniesSection({
   sectionHeader,
   testimonies,
   smallWrapper,
 }: TestimoniesProps) {
-  const { title, buttons } = sectionHeader;
+  const { title, headingLevel, buttons } = sectionHeader;
   const swiperRef = useRef<SwiperType>();
 
   return (
@@ -28,9 +30,12 @@ export default function TestimoniesSection({
     >
       <div className="flex flex-col w-full lg:flex-row lg:justify-between items-start gap-fluid">
         {title && (
-          <h2 className="max-w-section-heading text-balance text-lg font-bold normal-case">
+          <Heading
+            level={getHeadingLevel(headingLevel)}
+            className="max-w-section-heading text-balance text-lg font-bold normal-case"
+          >
             {title}
-          </h2>
+          </Heading>
         )}
         {buttons && (
           <SanityButtons

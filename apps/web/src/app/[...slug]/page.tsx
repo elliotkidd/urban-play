@@ -6,6 +6,7 @@ import { sanityFetch } from "@/lib/sanity/live";
 import { querySlugPagePaths } from "@/lib/sanity/query";
 import { getMetaData } from "@/lib/seo";
 import { pageQuery } from "@/lib/sanity/queries/documents";
+import { hasH1Title } from "@/lib/heading-level";
 
 async function fetchSlugPageData(slug: string) {
   return await sanityFetch({
@@ -70,7 +71,8 @@ export default async function SlugPage({
     </div>
   ) : (
     <>
-      <h1 className="sr-only">{title}</h1>
+      {/* A hidden H1 for pages whose sections don't show one */}
+      {!hasH1Title(pageBuilder) && <h1 className="sr-only">{title}</h1>}
       <PageBuilder pageBuilder={pageBuilder} id={_id} type={_type} />
     </>
   );

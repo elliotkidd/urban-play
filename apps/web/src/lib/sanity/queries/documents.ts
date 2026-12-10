@@ -54,7 +54,9 @@ export const projectIndexPageQuery = q("*")
     _type: q.literal("projectIndex"),
     title: q.string(),
     slug: q.slug("slug"),
-    description: q.string(),
+    description: q("description[]", { isArray: true })
+      .select(RICHTEXT_BLOCKS)
+      .nullable(),
     solutions: q("*", { isArray: true })
       .filterByType("solution")
       .grab({

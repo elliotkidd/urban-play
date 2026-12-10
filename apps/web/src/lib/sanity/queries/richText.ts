@@ -1,32 +1,13 @@
 import { q, Selection } from "groqd";
-import { BUTTON_FRAGMENT } from "./link";
+import { BUTTON_FRAGMENT, CUSTOM_URL_FRAGMENT } from "./link";
 import { IMAGE_FRAGMENT } from "./fragments";
 
-export const INTERNAL_LINK_BLOCK_ANNOTATION_FRAGMENT: any = {
+// Links in rich text. Pages picked as a link only come with their ID, so this
+// fetches their address as well.
+export const CUSTOM_LINK_ANNOTATION_FRAGMENT: any = {
   _key: q.string(),
   _type: q.string(),
-  linkType: q.literal("internal"),
-  internalLink: q("internalLink").grab({
-    _type: q.string(),
-    to: q("to")
-      .deref()
-      .grab({
-        _type: q.string(),
-        slug: [`slug.current`, q.string()],
-      })
-      .nullable(),
-    anchor: q.string().nullable(),
-  }),
-} satisfies Selection;
-
-export const EXTERNAL_LINK_BLOCK_ANNOTATION_FRAGMENT: any = {
-  _key: q.string(),
-  _type: q.string(),
-  linkType: q.literal("external"),
-  externalLink: q("externalLink").grab({
-    link: q.string().nullable(),
-    openInNewTab: q.boolean().nullable(),
-  }),
+  customLink: q("customLink").grab(CUSTOM_URL_FRAGMENT),
 } satisfies Selection;
 
 export const BASE_BLOCK_FRAGMENT: any = {
@@ -45,8 +26,7 @@ export const BASE_BLOCK_FRAGMENT: any = {
   markDefs: q("markDefs[]", { isArray: true })
     .filter()
     .select({
-      'linkType == "external"': EXTERNAL_LINK_BLOCK_ANNOTATION_FRAGMENT,
-      'linkType == "internal"': INTERNAL_LINK_BLOCK_ANNOTATION_FRAGMENT,
+      '_type == "customLink"': CUSTOM_LINK_ANNOTATION_FRAGMENT,
       default: ["{...}", q.object({})],
     }),
   style: q.string().optional(),

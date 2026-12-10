@@ -13,6 +13,7 @@ import { getMetaData } from "@/lib/seo";
 import { ProjectsHeader } from "../components/ProjectsHeader";
 import { Suspense } from "react";
 import { ProjectsGridSkeleton } from "../components/ProjectsGrid";
+import { hasH1Title } from "@/lib/heading-level";
 
 async function fetchProjectsIndexPageData() {
   return await sanityFetch({
@@ -55,7 +56,10 @@ export default async function ProjectsPage({
       className="bg-background text-text"
       style={getColorSchemeStyle(colorScheme)}
     >
-      <h1 className="sr-only">{title}</h1>
+      {/* A hidden H1 in case neither the header nor the sections show one */}
+      {!hasH1Title([header, ...(pageBuilder ?? [])]) && (
+        <h1 className="sr-only">{title}</h1>
+      )}
       <section
         style={getColorSchemeStyle(header.colorScheme)}
         className="relative bg-background text-text overflow-hidden h-screen flex items-center"

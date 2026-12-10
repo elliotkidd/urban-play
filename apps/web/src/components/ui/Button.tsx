@@ -19,7 +19,13 @@ export const Button = forwardRef(
       as?: React.ElementType;
       className?: string;
       children: any;
-      variant?: "default" | "primary" | "secondary" | "outline" | "inline";
+      variant?:
+        | "default"
+        | "primary"
+        | "secondary"
+        | "outline"
+        | "inline"
+        | "link";
       size?: "default" | "icon";
       carat?: boolean;
       prependIcon?: React.ReactNode;
@@ -36,6 +42,7 @@ export const Button = forwardRef(
       secondary: `btn btn--secondary`,
       outline: `btn btn--outline`,
       inline: "btn--inline",
+      link: "btn--link",
     };
 
     const sizes = {

@@ -1,5 +1,7 @@
+import { createElement } from "react";
 import { defineField, defineType } from "sanity";
 
+import { PagePreviewMedia } from "../../components/page-preview-media";
 import { GROUP, GROUPS } from "../../utils/constant";
 import { ogFields } from "../../utils/og-fields";
 import { seoFields } from "../../utils/seo-fields";
@@ -24,15 +26,16 @@ export const page = defineType({
   ],
   preview: {
     select: {
+      id: "_id",
       title: "title",
-      description: "description",
       slug: "slug.current",
-      media: "seoImage",
+      image: "seoImage",
     },
-    prepare: ({ title, slug, media }) => ({
+    prepare: ({ id, title, slug, image }) => ({
       title,
       subtitle: slug,
-      media,
+      // Marks the page picked as the homepage
+      media: createElement(PagePreviewMedia, { id, image }),
     }),
   },
 });

@@ -3,6 +3,8 @@
 import { AwardsAccordionProps } from "@/lib/sanity/queries/sections";
 import { twMerge } from "tailwind-merge";
 import { AnimatePresence, motion } from "motion/react";
+import { Heading } from "@/components/heading";
+import { getHeadingLevel } from "@/lib/heading-level";
 
 const itemVariants = {
   hidden: {
@@ -22,6 +24,7 @@ const itemVariants = {
 
 export function AwardsSection({
   title,
+  headingLevel,
   awards,
   categories,
   smallWrapper,
@@ -29,7 +32,7 @@ export function AwardsSection({
   return (
     <div className={twMerge("wrapper", smallWrapper && "wrapper--small")}>
       <div className="flex flex-col lg:flex-row justify-between prose mb-fluid-sm">
-        <h2 className="">{title}</h2>
+        <Heading level={getHeadingLevel(headingLevel)}>{title}</Heading>
         {awards && awards.length > 0 && (
           <div className="flex gap-8 list-none lg:mr-8 not-prose text-xs">
             <div className="leading-none ">

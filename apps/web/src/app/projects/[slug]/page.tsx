@@ -7,6 +7,7 @@ import {
 } from "@/lib/sanity/queries/documents";
 import { getMetaData } from "@/lib/seo";
 import { notFound } from "next/navigation";
+import { hasH1Title } from "@/lib/heading-level";
 
 async function fetchProjectPageData(slug: string) {
   return await sanityFetch({
@@ -38,7 +39,8 @@ async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
 
   return (
     <div className="bg-background text-text">
-      <h1 className="sr-only">{title}</h1>
+      {/* A hidden H1 for projects whose sections don't show one */}
+      {!hasH1Title(pageBuilder) && <h1 className="sr-only">{title}</h1>}
       <PageBuilder
         pageBuilder={pageBuilder ?? []}
         id={_id}

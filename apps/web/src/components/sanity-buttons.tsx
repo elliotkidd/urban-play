@@ -1,3 +1,5 @@
+"use client";
+
 import { BUTTON_FRAGMENT } from "@/lib/sanity/queries/link";
 import { TypeFromSelection } from "groqd";
 import { twMerge } from "tailwind-merge";
@@ -22,10 +24,10 @@ export function SanityButtons({
   buttonClassName,
   buttonSize,
 }: SanityButtonsProps) {
-  if (!buttons?.length) return null;
-
   const router = useTransitionRouter();
   const { handleNavigation } = useLenisNavigation();
+
+  if (!buttons?.length) return null;
 
   return (
     <div className={twMerge("flex flex-col sm:flex-row gap-4", className)}>
@@ -34,9 +36,14 @@ export function SanityButtons({
           <Link
             key={_key}
             onClick={(e) => {
+              // The page transition is only for pages on this site. The browser
+              // handles new tabs, other sites, email and phone links itself.
+              const href = url?.href as string | undefined;
+              if (url?.openInNewTab || (href && !href.startsWith("/"))) return;
+
               e.preventDefault();
               handleNavigation();
-              router.push((url?.href as string) ?? "/", {
+              router.push(href ?? "/", {
                 onTransitionReady: PageAnimation,
               });
             }}

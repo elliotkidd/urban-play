@@ -4,6 +4,7 @@ import { defineField, defineType } from "sanity";
 import {
   buttonsField,
   colorPickerField,
+  headingLevelField,
   imageField,
   richTextField,
   sectionSettings,
@@ -23,6 +24,10 @@ export const cta = defineType({
       title: "Title",
       type: "string",
       description: "The large text that is the primary focus of the block",
+      group: GROUP.MAIN_CONTENT,
+    }),
+    defineField({
+      ...headingLevelField,
       group: GROUP.MAIN_CONTENT,
     }),
     defineField({
